@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/amber-bisht/zorvyn:latest
+    image: ghcr.io/lalithreddy9/zorvyn_backend:latest
     restart: unless-stopped
     ports:
       - "5009:5009"

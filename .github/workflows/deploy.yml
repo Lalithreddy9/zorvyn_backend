@@ -7,7 +7,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: amber-bisht/zorvyn
+  IMAGE_NAME: lalithreddy9/zorvyn_backend
 
 jobs:
   build-and-push:
@@ -61,7 +61,7 @@ jobs:
             fi
             
             git remote remove origin || true
-            git remote add origin https://oauth2:$GITHUB_TOKEN@github.com/Amber-bisht/zorvyn.git
+            git remote add origin https://oauth2:$GITHUB_TOKEN@github.com/Lalithreddy9/zorvyn_backend.git
             git fetch origin main
             git reset --hard origin/main
 
@@ -72,7 +72,7 @@ jobs:
             docker compose down
             
             # Login to GHCR to allow pulling of private images without "denied: denied" error
-            echo "$GITHUB_TOKEN" | docker login ghcr.io -u Amber-bisht --password-stdin
+            echo "$GITHUB_TOKEN" | docker login ghcr.io -u Lalithreddy9 --password-stdin
             
             # Pull the latest image built by GHCR
             docker compose pull

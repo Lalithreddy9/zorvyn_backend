@@ -87,7 +87,7 @@ const PORT = process.env.PORT || 5009;
 
 // root 
 app.get("/", (req: express.Request, res: express.Response) => {
-  res.send(`welcome to backend server of Finance Data Processing and Access Control Backend assigment by amberbisht`);
+  res.send("Welcome to the Finance Data Processing and Access Control backend.");
 });
 
 app.get("/health", (req: express.Request, res: express.Response) => {
@@ -95,7 +95,7 @@ app.get("/health", (req: express.Request, res: express.Response) => {
 });
 
 app.listen(PORT, () => {
-  logger.info(`Server is running on port ${PORT} , btw I am Amber`);
+  logger.info(`Server is running on port ${PORT}`);
 });
 
 export default app;

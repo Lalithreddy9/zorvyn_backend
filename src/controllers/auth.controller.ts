@@ -49,7 +49,13 @@ export const login = async (req: Request, res: Response) => {
       role: user.role,
     };
 
-    return sendSuccess(res, "Login success", { user: req.session.user });
+    req.session.save((err) => {
+      if (err) {
+        return sendError(res, "Login error", err, 500);
+      }
+
+      return sendSuccess(res, "Login success", { user: req.session.user });
+    });
   } catch (error) {
     return sendError(res, "Login error", error, 500);
   }

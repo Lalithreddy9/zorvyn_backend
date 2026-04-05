@@ -3,7 +3,7 @@ import pg from "pg";
 
 const { Pool } = pg;
 
-// SSL is required for Neon DB
+// Support both hosted Postgres (for example Neon) and local Postgres.
 let dbUrl = process.env.DATABASE_URL;
 
 // Safely remove channel_binding if present to avoid driver confusion
@@ -15,9 +15,14 @@ if (!dbUrl) {
   throw new Error("DATABASE_URL is missing in .env");
 }
 
+const shouldUseSsl =
+  !dbUrl.includes("localhost") &&
+  !dbUrl.includes("127.0.0.1") &&
+  !dbUrl.includes("sslmode=disable");
+
 export const pool = new Pool({
   connectionString: dbUrl,
-  ssl: true, // Explicitly enable SSL
+  ssl: shouldUseSsl ? { rejectUnauthorized: false } : undefined,
   max: 10,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 10000, // Increased to 10s for reliability
